@@ -1,0 +1,438 @@
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGLISH 7 – ÔN TẬP GIỮA HKI (THÀNH SEN) – ĐỀ 2/4 – Lớp 7 – CC6</title><style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#d9e2ef;
+  --primary:#2457d6;--primary-soft:#eaf0ff;--success:#16794b;--success-soft:#eaf8f0;
+  --warning:#9a6700;--warning-soft:#fff6dd;--danger:#b42318;--danger-soft:#fff0ee;
+  --shadow:0 10px 30px rgba(25,42,70,.08);--radius:18px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--text);background:radial-gradient(circle at top left,rgba(36,87,214,.08),transparent 28rem),var(--bg);
+  line-height:1.55
+}
+button,input{font:inherit}button{cursor:pointer}
+.app{width:min(1240px,calc(100% - 28px));margin:auto;padding:28px 0 56px}
+.hero{
+  background:linear-gradient(135deg,#173f9a,#2f6ce5);color:#fff;border-radius:24px;padding:28px;
+  box-shadow:var(--shadow);margin-bottom:20px
+}
+.hero h1{margin:0 0 8px;font-size:clamp(27px,4vw,42px);line-height:1.12}
+.hero p{margin:0;opacity:.94;max-width:980px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.badge{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.setup,.guide,.result{padding:22px;margin-bottom:20px}
+h2{margin:0 0 14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}label{font-weight:800;font-size:14px}
+input[type="text"]{width:100%;border:1px solid #c8d2e2;border-radius:12px;padding:12px 13px;outline:none;background:#fff}
+input[type="text"]:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(36,87,214,.12)}
+
+.theory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.theory-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fbfcff}
+.theory-box h3{margin:0 0 8px}.formula{display:inline-block;background:var(--primary-soft);color:#173f9a;font-weight:900;padding:6px 10px;border-radius:9px;margin:4px 0}
+.theory-box ul{margin:8px 0 0;padding-left:20px}.theory-box li{margin:5px 0}
+.compare{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;overflow-x:auto}
+.compare table{width:100%;border-collapse:collapse;min-width:650px}
+.compare th,.compare td{border:1px solid var(--line);padding:9px;vertical-align:top}
+.compare th{background:#f2f6ff;text-align:left}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fffaf0;border:1px solid #ead18c;color:#6f4b00}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:none;border-radius:12px;padding:11px 16px;font-weight:900;transition:.18s}
+.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--primary);color:#fff}.btn-secondary{background:#eef2f7;color:#22304a}.btn-success{background:var(--success);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.quiz-area{display:none}
+.quiz-layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{position:sticky;top:14px;padding:16px;max-height:calc(100vh - 28px);overflow:auto}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:11px;background:#fbfcff}
+.stat small{display:block;color:var(--muted);font-weight:800}.stat strong{display:block;font-size:20px;margin-top:3px}
+.progress-track{height:10px;background:#e9eef6;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#2457d6,#5a87f0);transition:.25s}
+.progress-text{font-size:13px;color:var(--muted);font-weight:800}
+.palette{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.qnav{height:32px;border:1px solid #cad4e3;background:#fff;border-radius:8px;font-weight:900;color:#4a5870;font-size:13px}
+.qnav.answered{background:var(--primary-soft);border-color:#9eb8f7;color:#173f9a}.qnav.active{outline:3px solid rgba(36,87,214,.16)}
+.section-nav{margin-top:14px;display:grid;gap:6px}.section-nav button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;text-align:left;font-weight:800;color:#344054}
+
+.section-title{padding:14px 18px;background:#eaf0ff;border:1px solid #bfd0fb;border-radius:14px;color:#173f9a;font-weight:900;font-size:18px;scroll-margin-top:14px}
+.questions{display:flex;flex-direction:column;gap:14px}
+.question-card{padding:19px;scroll-margin-top:14px}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.qnum{font-weight:900;font-size:18px}.topic-badge{font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px;background:#eef3ff;color:#1d4ab5;white-space:nowrap}
+.instruction{display:inline-block;margin:4px 0 8px;padding:5px 9px;border-radius:8px;background:#fff4d6;color:#795000;font-weight:900;font-size:13px}
+.prompt{font-size:17px;font-weight:750;margin:8px 0 12px}
+.text-answer{max-width:800px}.helper{font-size:13px;color:var(--muted);margin-top:6px}
+.submit-wrap{padding:18px;margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+.result{display:none;margin-top:20px}
+.result-top{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}
+.score-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative}
+.score-ring::after{content:"";width:118px;height:118px;border-radius:50%;background:#fff;position:absolute}
+.score-inner{position:relative;z-index:1;text-align:center}.score-inner strong{font-size:34px;display:block;line-height:1}.score-inner span{font-size:13px;color:var(--muted);font-weight:800}
+.status{display:inline-flex;padding:7px 11px;border-radius:999px;font-weight:900;font-size:14px;margin-bottom:8px}
+.status.pass{background:var(--success-soft);color:var(--success)}.status.fail{background:var(--danger-soft);color:var(--danger)}
+.alert{border-radius:14px;padding:14px 16px;margin:16px 0;border:1px solid}
+.alert.fail{background:var(--danger-soft);border-color:#f0b8b3;color:#7a271a}.alert.pass{background:var(--success-soft);border-color:#a9dfc3;color:#125a39}.alert.warn{background:var(--warning-soft);border-color:#ead18c;color:#6f4b00}
+.diag-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.diag-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfcff}.diag-card h4{margin:0 0 6px}.diag-card p{margin:5px 0;color:#48566f}
+.diag-meter{height:8px;background:#e9eef6;border-radius:999px;overflow:hidden;margin:8px 0}.diag-meter span{display:block;height:100%;background:#2457d6}
+.review-list{display:grid;gap:12px;margin-top:14px}.review-item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.review-item.correct{border-left:5px solid var(--success)}.review-item.wrong{border-left:5px solid var(--danger)}
+.review-item h4{margin:0 0 8px}.review-item p{margin:5px 0}
+.hidden{display:none!important}.footer-note{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+
+
+.review-confirm{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f7f9fc;border:1px solid var(--line);font-weight:800}
+.review-confirm input{margin-top:4px;transform:scale(1.15)}
+.mastery-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+.mastery-step{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbfcff}.mastery-step strong{display:block;margin-bottom:3px}
+.correction-area{margin-top:18px;padding-top:4px}.correction-list{display:grid;gap:12px;margin-top:12px}
+.correction-card{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.correction-card.good{border-left:5px solid var(--success);background:#fbfffd}.correction-card.bad{border-left:5px solid var(--warning);background:#fffdf7}
+.correction-card h4{margin:0 0 7px}.correction-card input{width:100%;border:1px solid #c8d2e2;border-radius:11px;padding:11px 12px;margin-top:8px}.correction-card input:disabled{background:#eef8f3;color:#125a39;font-weight:800}
+.completion-banner{border:2px solid #73c89e;background:linear-gradient(135deg,#effbf5,#f9fffc);border-radius:18px;padding:18px;margin-top:18px}.completion-banner h3{margin:0 0 8px;color:#125a39;font-size:24px}
+.verify-code{display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#14213d;color:#fff;padding:8px 11px;border-radius:9px;font-weight:900;letter-spacing:.06em}
+.teacher-report{margin-top:12px;border:1px dashed #aebbd0;border-radius:12px;padding:12px;background:#f8fafc}.teacher-report p{margin:4px 0}
+.lock-note{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:720px){.mastery-steps{grid-template-columns:1fr}}
+
+@media(max-width:900px){.quiz-layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.theory-grid,.diag-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr}.result-top{grid-template-columns:1fr;text-align:center}.score-ring{margin:auto}.app{width:min(100% - 18px,1240px);padding-top:10px}.palette{grid-template-columns:repeat(7,1fr)}}
+@media print{body{background:#fff}.hero,.setup,.guide,.quiz-area,.footer-note,.no-print{display:none!important}.app{width:100%;padding:0}.result{display:block!important;box-shadow:none;border:none;padding:0}.review-item,.diag-card,.alert{break-inside:avoid}}
+
+
+
+.mc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{border:1px solid #c7d4eb;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:white;line-height:1.5;font-weight:500}.choice:has(input:checked){background:#eaf0ff;border:2px solid #2457d6}.choice input{width:18px;height:18px;accent-color:#2457d6}.passage{white-space:pre-line;line-height:1.75;padding:15px;background:#f8fafc;border:1px solid #d5dfed;border-radius:12px;margin-bottom:12px;font-size:16px}.qprompt{white-space:pre-line;font-size:16px;font-weight:700;margin:10px 0}.sign-image{max-width:340px;max-height:360px;object-fit:contain;display:block;border:1px solid #e0e6f0;padding:8px;border-radius:10px;background:#fff;margin:10px 0}.answer-input{width:100%!important;max-width:none!important;min-height:46px}.review-item{line-height:1.7}.review-item .passage{max-height:320px;overflow:auto}.review-item .correct-text{color:#16794b}.review-item .wrong-text{color:#b42318}.review-item .answer-row{font-weight:700}.hero .badges span{font-size:13px}.toast{position:fixed;top:10px;right:10px;padding:12px;z-index:1000;background:#14213d;color:white;border-radius:12px;display:none}.toast.show{display:block}.print-only{display:none}.underline-label{font-size:11px;margin-left:2px;color:#2457d6;font-weight:800}.word-underline{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.flag{background:#fff6dd;border:1px solid #ead18c;padding:12px;border-radius:12px;margin:12px 0}.small-note{color:#667085;font-size:13px}.result{display:block!important}.result[hidden], .quiz-area[hidden], [hidden]{display:none!important}textarea.answer-input{font:inherit;padding:12px;border-radius:12px;border:1px solid #c7d4eb}.actions{align-items:center}.quiz-layout{align-items:start}@media(max-width:720px){.mc-options{grid-template-columns:1fr}}@media print{.print-only{display:block}.no-print,.hero,.setup,.guide,.quiz-area{display:none!important}.result{display:block!important}.result[hidden]{display:none!important}.review-item{break-inside:avoid}.review-list{display:block}.review-item{margin-bottom:12px}}
+
+/* ===== EXTRA (skill upgrade; sample CSS above is unchanged) ===== */
+.wordbox{border:3px double #2457d6;border-radius:14px;padding:12px 16px;background:#f3f7ff;margin:0 0 12px}
+.wordbox-title{font-weight:900;color:#173f9a;letter-spacing:.08em;font-size:13px;margin-bottom:8px}
+.wordbox-words{display:flex;flex-wrap:wrap;gap:8px 12px;font-weight:800}
+.wordbox-words span{background:#fff;border:1px solid #bfd0fb;border-radius:8px;padding:3px 10px}
+.sign-text{background:#f8fafc;border:1px dashed #aebbd0;border-radius:10px;padding:10px 12px;margin:6px 0 10px;white-space:pre-line}
+.section-instr{padding:10px 14px;background:#f8fafc;border:1px solid #d5dfed;border-radius:12px;white-space:pre-line;font-weight:600}
+.reading-underlined{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:750}
+.explain p{margin:6px 0;white-space:pre-line}
+.phon-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.phon-table th,.phon-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.phon-table th{background:#f2f6ff}
+.ipa{font-family:"Segoe UI","Lucida Sans Unicode",Arial,sans-serif;font-weight:700;color:#173f9a}
+.blank-row{display:flex;gap:8px;align-items:center;margin:6px 0}.blank-row b{min-width:34px}
+.mode-pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff4d6;color:#795000;font-weight:900;font-size:13px}
+.ok-list summary,.passage-d summary{cursor:pointer;font-weight:800}
+.errfix-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.errfix-row input[type=text]{max-width:420px}
+.guide table.contr{border-collapse:collapse;margin:8px 0}.guide table.contr th,.guide table.contr td{border:1px solid var(--line);padding:4px 10px}
+
+</style></head><body><div id="toast" class="toast"></div><main class="app"><section class="hero"><h1 id="heroTitle"></h1><p id="heroSub"></p><div class="badges" id="heroBadges"></div></section>
+<section class="setup card" id="setup"><h2>Thông tin học sinh</h2><div class="form-grid"><div class="field"><label for="studentName">Họ và tên *</label><input id="studentName" type="text" placeholder="Họ tên học sinh"></div><div class="field"><label for="studentClass">Lớp *</label><input id="studentClass" type="text" placeholder="7A1"></div><div class="field"><label for="studentCode">Mã học sinh (nếu có)</label><input id="studentCode" type="text"></div><div class="field"><label>Kết nối Google Sheets</label><div id="sheetConnection" class="flag">Đang kiểm tra cấu hình...</div></div></div></section>
+<section class="guide card" id="guide"><h2>Hướng dẫn làm bài</h2><div id="guideBody"></div><div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài</button></div></section>
+<section class="quiz-area" id="quizArea" hidden><div class="quiz-layout"><aside class="sidebar card"><div class="stat-grid"><div class="stat"><small>Tiến độ</small><strong id="answeredStat">0/0</strong></div><div class="stat"><small>Điểm</small><strong id="liveScore">Chưa chấm</strong></div><div class="stat"><small>Thời gian còn</small><strong id="timer">00:00</strong></div><div class="stat"><small>Trạng thái</small><strong id="statusStat" style="font-size:14px">Đang làm</strong></div></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div><div id="progressText" class="progress-text"></div><div id="palette" class="palette"></div><div id="sectionNav" class="section-nav"></div></aside><div><div id="questions" class="questions"></div><div class="submit-wrap card"><button class="btn btn-secondary" id="saveBtn">Lưu tạm</button><button class="btn btn-primary" id="submitBtn">Nộp bài &amp; Xem điểm</button></div></div></div></section>
+<section class="result card" id="result" hidden></section><div class="footer-note" id="footerNote"></div></main><script>
+(()=>{
+const CFG={"grade": 7, "mode": "cc6", "passScore": 6, "durationMin": 40, "webAppUrl": "https://script.google.com/macros/s/AKfycbw7a_PVZRRIgMVAZTTFSdrkJ64sDrONOki6W_qvOld2COXwqp-nh2QF9kveiM-_4JZiCA/exec", "quizId": "G7_NH2", "quizTitle": "ENGLISH 7 – ÔN TẬP GIỮA HKI (THÀNH SEN) – ĐỀ 2/4 [CC6]", "classLabel": "Lớp 7", "heroTitle": "ENGLISH 7 – ÔN TẬP GIỮA HKI (THÀNH SEN) – ĐỀ 2/4", "heroSub": "Exercise 2 (câu 31–60) + Exercise 3 (tìm lỗi sai)", "footer": "Thành Sen Secondary School – Revision for the mid-term test – First term – English 7 – School year 2026–2027"};
+const Q=[{"id": "31", "label": "31", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "We ______ trees in the school garden last Sunday.", "options": ["plant", "planted", "plants", "planting"], "answer": "B", "accepted": ["B"], "explanation": "last Sunday → quá khứ đơn: planted.", "translation": "Chủ nhật tuần trước chúng tôi đã trồng cây trong vườn trường.", "structure": "S + V-ed (quá khứ đơn)"}, {"id": "32", "label": "32", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "They ______ to the nursing home yesterday.", "options": ["went", "go", "goes", "going"], "answer": "A", "accepted": ["A"], "explanation": "yesterday → quá khứ đơn; go → went (bất quy tắc).", "translation": "Hôm qua họ đã đến viện dưỡng lão.", "structure": "S + went + to + nơi chốn"}, {"id": "33", "label": "33", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "My class ______ old clothes to poor children last month.", "options": ["donate", "donates", "donating", "donated"], "answer": "D", "accepted": ["D"], "explanation": "last month → quá khứ đơn: donated.", "translation": "Tháng trước lớp tôi đã tặng quần áo cũ cho trẻ em nghèo.", "structure": "S + V-ed"}, {"id": "34", "label": "34", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "______ you visit the art museum last weekend?", "options": ["Do", "Does", "Did", "Are"], "answer": "C", "accepted": ["C"], "explanation": "Câu hỏi quá khứ đơn (last weekend) dùng Did + S + V nguyên mẫu.", "translation": "Cuối tuần trước bạn có đến bảo tàng nghệ thuật không?", "structure": "Did + S + V (nguyên mẫu)?"}, {"id": "35", "label": "35", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "We ______ the streets yesterday because it rained heavily.", "options": ["didn't clean", "don't clean", "doesn't clean", "weren't clean"], "answer": "A", "accepted": ["A"], "explanation": "yesterday → quá khứ đơn phủ định: didn't + V nguyên mẫu.", "translation": "Hôm qua chúng tôi không dọn đường vì trời mưa to.", "structure": "S + didn't + V"}, {"id": "36", "label": "36", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "This painting is not ______ beautiful as that one.", "options": ["more", "as", "than", "like"], "answer": "B", "accepted": ["B"], "explanation": "So sánh bằng phủ định: not as + adj + as.", "translation": "Bức tranh này không đẹp bằng bức kia.", "structure": "not as + adj + as"}, {"id": "37", "label": "37", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Classical music is different ______ pop music.", "options": ["with", "to", "as", "from"], "answer": "D", "accepted": ["D"], "explanation": "be different from = khác với.", "translation": "Nhạc cổ điển khác với nhạc pop.", "structure": "be different from"}, {"id": "38", "label": "38", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Her voice sounds ______ her mother's voice.", "options": ["than", "from", "like", "so"], "answer": "C", "accepted": ["C"], "explanation": "sound like + N = nghe giống như.", "translation": "Giọng cô ấy nghe giống giọng mẹ cô ấy.", "structure": "sound like + N"}, {"id": "39", "label": "39", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "This film is not ______ interesting as the book.", "options": ["more", "as", "than", "like"], "answer": "B", "accepted": ["B"], "explanation": "not as + adj + as.", "translation": "Bộ phim này không thú vị bằng cuốn sách.", "structure": "not as + adj + as"}, {"id": "40", "label": "40", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "There are ______ eggs in the fridge.", "options": ["some", "much", "a", "an"], "answer": "A", "accepted": ["A"], "explanation": "eggs là danh từ đếm được số nhiều → some (câu khẳng định). much dùng với danh từ không đếm được; a/an dùng với số ít.", "translation": "Có vài quả trứng trong tủ lạnh.", "structure": "There are + some + N (đếm được, số nhiều)"}, {"id": "41", "label": "41", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "My mother needs ______ flour to make this cake.", "options": ["many", "a few", "some", "an"], "answer": "C", "accepted": ["C"], "explanation": "flour (bột) là danh từ không đếm được → some. many/a few dùng với danh từ đếm được số nhiều.", "translation": "Mẹ tôi cần một ít bột để làm chiếc bánh này.", "structure": "some + N không đếm được"}, {"id": "42", "label": "42", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "There are ______ students in the schoolyard.", "options": ["much", "a little", "an", "lots of"], "answer": "D", "accepted": ["D"], "explanation": "students đếm được số nhiều → lots of. much/a little dùng với danh từ không đếm được; an dùng với danh từ số ít.", "translation": "Có rất nhiều học sinh ở sân trường.", "structure": "lots of + N đếm được số nhiều/không đếm được"}, {"id": "43", "label": "43", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "______ rice do you need?", "options": ["How much", "How many", "How often", "How long"], "answer": "A", "accepted": ["A"], "explanation": "rice là danh từ không đếm được → How much.", "translation": "Bạn cần bao nhiêu gạo?", "structure": "How much + N không đếm được + do/does + S + V?"}, {"id": "44", "label": "44", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "______ apples are there on the table?", "options": ["How much", "How many", "How old", "How far"], "answer": "B", "accepted": ["B"], "explanation": "apples đếm được số nhiều → How many.", "translation": "Có bao nhiêu quả táo trên bàn?", "structure": "How many + N số nhiều + are there …?"}, {"id": "45", "label": "45", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Our school starts ______ 7 o'clock every morning.", "options": ["in", "on", "from", "at"], "answer": "D", "accepted": ["D"], "explanation": "at + giờ (at 7 o'clock).", "translation": "Trường chúng tôi bắt đầu lúc 7 giờ mỗi sáng.", "structure": "at + giờ"}, {"id": "46", "label": "46", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "We have an English test ______ Monday.", "options": ["at", "in", "on", "of"], "answer": "C", "accepted": ["C"], "explanation": "on + thứ trong tuần.", "translation": "Chúng tôi có bài kiểm tra tiếng Anh vào thứ Hai.", "structure": "on + ngày/thứ"}, {"id": "47", "label": "47", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "The school library is ______ the second floor.", "options": ["at", "on", "between", "under"], "answer": "B", "accepted": ["B"], "explanation": "on the second floor = ở tầng hai.", "translation": "Thư viện trường ở tầng hai.", "structure": "on the + số thứ tự + floor"}, {"id": "48", "label": "48", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "The school garden is ______ the library and the playground.", "options": ["between", "on", "at", "in"], "answer": "A", "accepted": ["A"], "explanation": "between A and B = ở giữa A và B.", "translation": "Vườn trường nằm giữa thư viện và sân chơi.", "structure": "between … and …"}, {"id": "49", "label": "49", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Lan: “What is your favourite hobby?” – Mai: “______”", "options": ["I'm fine.", "Twice a week.", "I like reading books.", "It's very expensive."], "answer": "C", "accepted": ["C"], "explanation": "Hỏi sở thích → trả lời nêu sở thích: I like reading books.", "translation": "Lan: “Sở thích yêu thích của bạn là gì?” – Mai: “Mình thích đọc sách.”"}, {"id": "50", "label": "50", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Nam: “What are the benefits of gardening?” – Minh: “______”", "options": ["In my garden.", "Every Sunday.", "With my father.", "It helps me relax."], "answer": "D", "accepted": ["D"], "explanation": "Hỏi về lợi ích (benefits) → trả lời nêu lợi ích: It helps me relax.", "translation": "Nam: “Làm vườn có lợi ích gì?” – Minh: “Nó giúp mình thư giãn.”"}, {"id": "51", "label": "51", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Hoa: “I have a sore throat. What should I do?” – Lan: “______”", "options": ["You should drink warm water.", "You should eat more ice cream.", "You should stay up late.", "You should drink cold water."], "answer": "A", "accepted": ["A"], "explanation": "Đau họng nên uống nước ấm; các lời khuyên còn lại làm bệnh nặng hơn.", "translation": "Hoa: “Mình bị đau họng. Mình nên làm gì?” – Lan: “Bạn nên uống nước ấm.”", "structure": "You should + V"}, {"id": "52", "label": "52", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Tom: “How can I avoid sunburn?” – Mary: “______”", "options": ["Eat more sweets.", "Wear a hat and use sunscreen.", "Play outside at noon.", "Drink less water."], "answer": "B", "accepted": ["B"], "explanation": "Tránh cháy nắng: đội mũ và dùng kem chống nắng.", "translation": "Tom: “Làm sao để tránh bị cháy nắng?” – Mary: “Hãy đội mũ và dùng kem chống nắng.”"}, {"id": "53", "label": "53", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Mai: “We donated 100 books to poor children.” – Lan: “______”", "options": ["Never mind.", "I'm sorry.", "No, thanks.", "Wonderful!"], "answer": "D", "accepted": ["D"], "explanation": "Khen ngợi việc tốt: Wonderful! (Tuyệt vời!).", "translation": "Mai: “Chúng mình đã tặng 100 cuốn sách cho trẻ em nghèo.” – Lan: “Tuyệt vời!”", "structure": "Đáp lời khen/chúc mừng"}, {"id": "54", "label": "54", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Nam: “Your painting is really beautiful!” – Hoa: “______”", "options": ["That's all right.", "Yes, please.", "Thank you.", "You're welcome."], "answer": "C", "accepted": ["C"], "explanation": "Đáp lại lời khen → Thank you.", "translation": "Nam: “Bức tranh của bạn thật đẹp!” – Hoa: “Cảm ơn bạn.”", "structure": "Đáp lời khen: Thank you."}, {"id": "55", "label": "55", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Peter: “Which do you prefer, pop music or classical music?” – Linda: “______”", "options": ["I prefer pop music.", "I play it every day.", "It's on the table.", "At seven o'clock."], "answer": "A", "accepted": ["A"], "explanation": "Hỏi sự ưa thích → I prefer + N.", "translation": "Peter: “Bạn thích nhạc pop hay nhạc cổ điển hơn?” – Linda: “Mình thích nhạc pop hơn.”", "structure": "prefer + N"}, {"id": "56", "label": "56", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Lan: “How was the musical performance at your school?” – Mai: “______”", "options": ["In the school hall.", "It was fantastic.", "Last Saturday.", "About two hours."], "answer": "B", "accepted": ["B"], "explanation": "How was …? hỏi cảm nhận → It was fantastic.", "translation": "Lan: “Buổi biểu diễn âm nhạc ở trường bạn thế nào?” – Mai: “Tuyệt vời lắm.”", "structure": "How was …? → It was + adj"}, {"id": "57", "label": "57", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Waiter: “What would you like to drink?” – Customer: “______”", "options": ["Some chicken, please.", "Two sandwiches, please.", "A glass of lemonade, please.", "A bowl of noodles, please."], "answer": "C", "accepted": ["C"], "explanation": "Hỏi đồ uống (drink) → a glass of lemonade.", "translation": "Phục vụ: “Quý khách muốn uống gì ạ?” – Khách: “Cho tôi một ly nước chanh.”"}, {"id": "58", "label": "58", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Nam: “How much is a bowl of beef noodles?” – Seller: “______”", "options": ["Two bowls.", "Some beef.", "It's delicious.", "It's 35,000 dong."], "answer": "D", "accepted": ["D"], "explanation": "How much …? hỏi giá → It's 35,000 dong.", "translation": "Nam: “Một tô phở bò giá bao nhiêu?” – Người bán: “35.000 đồng.”"}, {"id": "59", "label": "59", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Tom: “What is your favourite Vietnamese food?” – Mai: “______”", "options": ["Orange juice.", "Spring rolls.", "Green tea.", "Mineral water."], "answer": "B", "accepted": ["B"], "explanation": "Hỏi món ăn (food) → Spring rolls (nem/chả giò); các lựa chọn khác là đồ uống.", "translation": "Tom: “Món ăn Việt Nam bạn thích nhất là gì?” – Mai: “Nem rán.”"}, {"id": "60", "label": "60", "section": "Exercise 2", "type": "mc", "kind": "mc", "prompt": "Peter: “What do you like most about your school?” – Nam: “______”", "options": ["I love its large library.", "It's near my house.", "At seven o'clock.", "About 800 students."], "answer": "A", "accepted": ["A"], "explanation": "Hỏi điều thích nhất về trường → I love its large library.", "translation": "Peter: “Bạn thích điều gì nhất ở trường?” – Nam: “Mình thích thư viện rộng của trường.”"}, {"id": "101", "label": "1", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "My sister usually go to school by bike with her friends every morning.", "options": ["go", "by", "with", "every morning"], "sourceUnderlines": ["go", "by", "with", "every morning"], "answer": "A", "accepted": ["A"], "explanation": "Sai ở A: chủ ngữ My sister (số ít), usually → hiện tại đơn nên go → goes.", "structure": "S (số ít) + V-s/es", "translation": "Chị tôi thường đi học bằng xe đạp cùng bạn mỗi sáng."}, {"id": "102", "label": "2", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "Nam enjoys collect stamps from different countries.", "options": ["enjoys", "collect", "from", "countries"], "sourceUnderlines": ["enjoys", "collect", "from", "countries"], "answer": "B", "accepted": ["B"], "explanation": "Sai ở B: enjoy + V-ing → collect → collecting.", "structure": "enjoy + V-ing", "translation": "Nam thích sưu tầm tem từ nhiều quốc gia khác nhau."}, {"id": "103", "label": "3", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "We visited our grandparents and help them in the garden yesterday.", "options": ["visited", "and", "help", "yesterday"], "sourceUnderlines": ["visited", "and", "help", "yesterday"], "answer": "C", "accepted": ["C"], "explanation": "Sai ở C: yesterday → quá khứ đơn; help → helped (song song với visited).", "structure": "V-ed and V-ed (hai động từ cùng thì)", "translation": "Hôm qua chúng tôi đã thăm ông bà và giúp ông bà trong vườn."}, {"id": "104", "label": "4", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "Our English class starts at eight o'clock in Monday.", "options": ["starts", "at", "in", "Monday"], "sourceUnderlines": ["starts", "at", "in", "Monday"], "answer": "C", "accepted": ["C"], "explanation": "Sai ở C: trước thứ trong tuần dùng on → in → on.", "structure": "on + thứ/ngày", "translation": "Lớp tiếng Anh của chúng tôi bắt đầu lúc 8 giờ vào thứ Hai."}, {"id": "105", "label": "5", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "There are some milk and two eggs in the fridge.", "options": ["are", "some", "and", "in the fridge"], "sourceUnderlines": ["are", "some", "and", "in the fridge"], "answer": "A", "accepted": ["A"], "explanation": "Sai ở A: milk là danh từ không đếm được nên động từ be phải là is (There is some milk …).", "structure": "There is + N không đếm được", "translation": "Có một ít sữa và hai quả trứng trong tủ lạnh."}, {"id": "106", "label": "6", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "How many rice do you need for the party?", "options": ["How many", "do", "need", "the party"], "sourceUnderlines": ["How many", "do", "need", "the party"], "answer": "A", "accepted": ["A"], "explanation": "Sai ở A: rice không đếm được → How much.", "structure": "How much + N không đếm được", "translation": "Bạn cần bao nhiêu gạo cho bữa tiệc?"}, {"id": "107", "label": "7", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "This painting is different with the one in our school library.", "options": ["is", "with", "in", "library"], "sourceUnderlines": ["is", "with", "in", "library"], "answer": "B", "accepted": ["B"], "explanation": "Sai ở B: be different from (không dùng with).", "structure": "be different from", "translation": "Bức tranh này khác với bức ở thư viện trường chúng tôi."}, {"id": "108", "label": "8", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "My brother likes reading books and often watch educational programmes in his free time.", "options": ["likes", "and", "watch", "in his free time"], "sourceUnderlines": ["likes", "and", "watch", "in his free time"], "answer": "C", "accepted": ["C"], "explanation": "Sai ở C: often → hiện tại đơn, chủ ngữ My brother số ít nên watch → watches.", "structure": "S (số ít) + V-s/es", "translation": "Anh trai tôi thích đọc sách và thường xem các chương trình giáo dục vào thời gian rảnh."}, {"id": "109", "label": "9", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "Last Sunday, our class didn't went to the park, but we collected litter around our school.", "options": ["didn't went", "collected", "around", "our school"], "sourceUnderlines": ["didn't went", "collected", "around", "our school"], "answer": "A", "accepted": ["A"], "explanation": "Sai ở A: sau didn't dùng động từ nguyên mẫu → didn't go.", "structure": "didn't + V (nguyên mẫu)", "translation": "Chủ nhật tuần trước lớp chúng tôi không đi công viên mà nhặt rác quanh trường."}, {"id": "110", "label": "10", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "My new school is not as large than the school near my house.", "options": ["is not", "as", "than", "near my house"], "sourceUnderlines": ["is not", "as", "than", "near my house"], "answer": "C", "accepted": ["C"], "explanation": "Sai ở C: so sánh bằng not as … as nên than → as.", "structure": "not as + adj + as", "translation": "Trường mới của tôi không rộng bằng trường gần nhà tôi."}, {"id": "111", "label": "11", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "My mother bought a lot vegetables and some fish at the market yesterday.", "options": ["bought", "vegetables", "some", "at the market"], "sourceUnderlines": ["bought", "vegetables", "some", "at the market"], "answer": "B", "accepted": ["B"], "explanation": "Chỗ sai nằm ở cụm “a lot vegetables” (phần gạch chân B): phải là a lot of vegetables (a lot of + N).", "structure": "a lot of + N", "translation": "Hôm qua mẹ tôi mua nhiều rau và một ít cá ở chợ."}, {"id": "112", "label": "12", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "Mai's voice sounds as her mother's voice, and they both sing very well.", "options": ["sounds", "as", "sing", "very well"], "sourceUnderlines": ["sounds", "as", "sing", "very well"], "answer": "B", "accepted": ["B"], "explanation": "Sai ở B: sau sound dùng like (sound like) → as → like.", "structure": "sound like + N", "translation": "Giọng Mai nghe giống giọng mẹ, và cả hai đều hát rất hay."}, {"id": "113", "label": "13", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "My father usually drives to work, but yesterday he goes by bus because his car was at the garage.", "options": ["drives", "goes by", "was", "at the garage"], "sourceUnderlines": ["drives", "goes by", "was", "at the garage"], "answer": "B", "accepted": ["B"], "explanation": "Sai ở B: yesterday → quá khứ đơn; goes → went.", "structure": "yesterday + V-ed/V2", "translation": "Bố tôi thường lái xe đi làm, nhưng hôm qua ông đi xe buýt vì xe ở trong gara."}, {"id": "114", "label": "14", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "We have lots of flour and some eggs, but we don't know how many sugar we need to make the cake.", "options": ["have", "how many", "need", "make the cake"], "sourceUnderlines": ["have", "how many", "need", "make the cake"], "answer": "B", "accepted": ["B"], "explanation": "Sai ở B: sugar không đếm được → how much.", "structure": "how much + N không đếm được", "translation": "Chúng tôi có nhiều bột và vài quả trứng nhưng không biết cần bao nhiêu đường để làm bánh."}, {"id": "115", "label": "15", "section": "Exercise 3", "type": "mc", "kind": "error", "prompt": "The school art club meets at 4 p.m. every Friday in a room at the second floor of the main building.", "options": ["meets", "every Friday", "at the second floor", "the main building"], "sourceUnderlines": ["meets", "every Friday", "at the second floor", "the main building"], "answer": "C", "accepted": ["C"], "explanation": "Sai ở C: trước tầng nhà dùng on → on the second floor.", "structure": "on the + số thứ tự + floor", "translation": "Câu lạc bộ mỹ thuật của trường họp lúc 4 giờ chiều mỗi thứ Sáu trong một phòng ở tầng hai của tòa nhà chính."}];
+const PASSAGES={};
+const WORDBOXES={};
+const SECTIONS={"Exercise 2": {"instruction": "Mark the letter A, B, C or D to indicate the correct answer to each of the following questions."}, "Exercise 3": {"instruction": "Circle A, B or C which is not correct in standard English"}};
+/* ---------- cấu hình theo lớp + chế độ ---------- */
+const MODES={cc7:{pass:7,lock:true},cc6:{pass:6,lock:true},exam:{pass:6,lock:false}};
+const MODE=MODES[CFG.mode]||MODES.cc6;
+const PASS=(typeof CFG.passScore==='number')?CFG.passScore:MODE.pass;
+const LOCK=MODE.lock;                       // true: dưới PASS thì khóa đáp án; false (exam): mở ngay
+const DURATION=Math.round(CFG.durationMin*60);
+const WEB_APP_URL=CFG.webAppUrl;
+const QUIZ_ID=CFG.quizId, QUIZ_TITLE=CFG.quizTitle;
+const STORAGE_KEY=`eqb_g${CFG.grade}_${CFG.mode}_${QUIZ_ID}_v5`;
+const S={started:false,submitted:false,answers:{},review:{},fix:{},fixAttempts:0,fixStarted:false,completed:false,startedAt:null,submittedAt:null,used:0,attemptId:'',sent:{}};
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+
+/* ---------- CHẤM ĐIỂM: chuẩn hoá viết tắt / dạng đầy đủ ---------- */
+const CONTR=[
+ [/\bwon't\b/g,'will not'],[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bshan't\b/g,'shall not'],
+ [/\boughtn't to\b/g,'ought not to'],[/\boughtn't\b/g,'ought not'],
+ [/\b(should|must|could|would|need|might|do|does|did|is|are|was|were|has|have|had)n't\b/g,'$1 not'],
+ [/\bi'm\b/g,'i am'],[/\b(you|we|they)'re\b/g,'$1 are'],[/\b(i|you|we|they)'ve\b/g,'$1 have'],
+ [/\b(i|you|he|she|we|they|it|that|there)'ll\b/g,'$1 will'],[/\blet's\b/g,'let us']
+];
+const AMBIG_S=/^(he|she|it|that|there|what|who|here|where|how)'s$/;     // 's = is / has
+const AMBIG_D=/^(i|you|he|she|we|they|it|who|there)'d$/;                // 'd = would / had
+function baseNorm(v){return String(v??'').normalize('NFKC').replace(/[‘’`´ʼ′]/g,"'").replace(/[–—‑]/g,'-')}
+function stripPunct(s){return s.replace(/[.,!?;:()"“”]/g,' ').replace(/\s+/g,' ').trim().split(' ').map(t=>t.replace(/^'+|'+$/g,'')).filter(Boolean).join(' ')}
+function strictNorm(v,cs){let s=baseNorm(v);if(!cs)s=s.toLowerCase();return stripPunct(s)}
+function variants(v){
+ let s=baseNorm(v).toLowerCase();for(const [a,b] of CONTR)s=s.replace(a,b);
+ const toks=stripPunct(s).split(' ').filter(Boolean);
+ let out=[''];
+ for(const t of toks){
+  let opts=[t];
+  if(AMBIG_S.test(t)){const w=t.slice(0,-2);opts=[t,w+' is',w+' has']}
+  else if(AMBIG_D.test(t)){const w=t.slice(0,-2);opts=[t,w+' would',w+' had']}
+  const nx=[];for(const p of out)for(const o of opts)nx.push(p?p+' '+o:o);
+  out=nx.length>64?nx.slice(0,64):nx;
+ }
+ return new Set(out);
+}
+function same(q,a,b){
+ if(q&&(q.strictContraction||q.caseSensitive))return strictNorm(a,!!q.caseSensitive)===strictNorm(b,!!q.caseSensitive);
+ const A=variants(a),B=variants(b);for(const x of A)if(B.has(x))return true;return false;
+}
+function missingPart(q){
+ if(!q.prefix||q.type!=='text')return '';
+ const full=String(q.answer||'').trim(),p=String(q.prefix).trim();
+ return full.toLowerCase().startsWith(p.toLowerCase()+' ')?full.slice(p.length).trim():'';
+}
+function splitAns(v){const i=String(v??'').indexOf('|');return i<0?[String(v??''),'']:[String(v).slice(0,i),String(v).slice(i+1)]}
+function isAnswered(q){return String(S.answers[q.id]??'').replace(/[|;\s]/g,'')!==''}
+function correct(q,v){
+ if(!String(v??'').replace(/[|;\s]/g,''))return false;
+ if(q.type==='mc')return q.accepted.includes(v);
+ if(q.type==='errorfix'){const [l,t]=splitAns(v);return q.accepted.includes(l)&&!!t.trim()&&(q.fixAccepted||[]).some(x=>same(q,t,x))}
+ if(q.type==='blanks'){const parts=String(v).split(';');if(parts.length!==q.blanks.length)return false;return q.blanks.every((acc,i)=>String(parts[i]??'').trim()&&acc.some(x=>same(q,parts[i],x)))}
+ const cands=q.accepted||[q.answer];const user=String(v).trim().replace(/^(?:→|➜|->)\s*/,'').trim();
+ return cands.some(x=>same(q,user,x)||(q.prefix&&String(x).toLowerCase().startsWith(String(q.prefix).toLowerCase()+' ')&&same(q,q.prefix+' '+user,x)));
+}
+function score(){const n=Q.filter(q=>correct(q,S.answers[q.id])).length;return {n,score:Math.round((n/Q.length*10)*100)/100}}
+function wrong(){return Q.filter(q=>!correct(q,S.answers[q.id]))}
+function passStatus(){return !S.submitted?'':(score().score>=PASS?'ĐẠT':'CHƯA ĐẠT')}
+function status(){
+ if(!S.submitted)return 'ĐANG LÀM';
+ const x=score(),w=wrong();
+ if(LOCK&&x.score<PASS)return 'ĐÃ NỘP BÀI - CHƯA ĐẠT';
+ if(!w.length)return 'HOÀN THÀNH, KHÔNG CẦN CORRECTION CHECK';
+ if(S.completed)return 'ĐÃ HOÀN THÀNH CORRECTION CHECK';
+ if(S.fixStarted)return 'ĐÃ NỘP BÀI - ĐANG CORRECTION CHECK';
+ return x.score<PASS?'ĐÃ NỘP BÀI - CHƯA ĐẠT - CHƯA HOÀN THÀNH CORRECTION CHECK':'ĐÃ NỘP BÀI - CHƯA HOÀN THÀNH CORRECTION CHECK';
+}
+function formatTime(t){return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(_){}}
+
+/* ---------- hiển thị đề: gạch chân, passage, word box, biển báo ---------- */
+function highlight(q){
+ if(q.sourceUnderlines){
+  const txt=q.prompt,spans=[];let cursor=0;
+  for(let k=0;k<q.sourceUnderlines.length;k++){
+   const part=q.sourceUnderlines[k];const ix=txt.toLowerCase().indexOf(part.toLowerCase(),cursor);
+   if(ix<0)return esc(txt)+'<div class="small-note">'+q.sourceUnderlines.map((z,i)=>`${'ABCD'[i]}. <u class="word-underline">${esc(z)}</u>`).join(' &nbsp; ')+'</div>';
+   spans.push({start:ix,end:ix+part.length,k});cursor=ix+part.length;
+  }
+  let html='',at=0;
+  for(const t of spans){html+=esc(txt.slice(at,t.start))+'<u class="word-underline">'+esc(txt.slice(t.start,t.end))+'</u><sup class="underline-label">('+'ABCD'[t.k]+')</sup>';at=t.end}
+  return html+esc(txt.slice(at));
+ }
+ if(q.underlinedTarget){const raw=esc(q.prompt),term=esc(q.underlinedTarget);return raw.replace(term,'<u class="word-underline">'+term+'</u>')}
+ return esc(q.prompt);
+}
+function underline(word,part){if(!part)return esc(word);const ix=word.toLowerCase().lastIndexOf(part.toLowerCase());if(ix<0)return esc(word);return esc(word.slice(0,ix))+'<u style="text-decoration-thickness:2px;text-underline-offset:3px">'+esc(word.slice(ix,ix+part.length))+'</u>'+esc(word.slice(ix+part.length))}
+function passageHtml(id){
+ const p=PASSAGES[id];if(!p)return '';let html=esc(p.text);
+ for(const m of (p.marks||[])){
+  const f=esc(m.find),mk=esc(m.mark);let at=html.indexOf(f);if(m.nth>1){for(let i=1;i<m.nth&&at>=0;i++)at=html.indexOf(f,at+1)}
+  if(at<0)continue;const off=f.indexOf(mk);if(off<0)continue;
+  const s=at+off;html=html.slice(0,s)+'<u class="reading-underlined">'+mk+'</u>'+(m.label?'<sup class="underline-label">'+esc(m.label)+'</sup>':'')+html.slice(s+mk.length);
+ }
+ return (p.title?'<b>'+esc(p.title)+'</b>\n\n':'')+html;
+}
+function wordBoxHtml(id){const b=WORDBOXES[id];if(!b)return '';return `<div class="wordbox"><div class="wordbox-title">${esc(b.title||'WORD BOX')}</div><div class="wordbox-words">${b.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`}
+function mediaHtml(q){if(!q.media&&!q.mediaText)return '';return (q.media?`<img class="sign-image" src="${q.media}" alt="Biển báo / thông báo trong đề gốc">`:'')+(q.mediaText?`<div class="sign-text"><b>Nội dung chữ trên biển báo / thông báo:</b>\n${esc(q.mediaText)}</div>`:'')}
+function optionsMarkup(q){return `<div class="mc-options">${q.options.map((x,i)=>`<label class="choice"><input type="radio" name="ans-${esc(q.id)}" value="${'ABCD'[i]}"><span><b>${'ABCD'[i]}.</b> ${q.under?underline(x,q.under[i]):esc(x)}</span></label>`).join('')}</div>`}
+
+/* ---------- ghi chú hướng dẫn tại chỗ dễ hiểu nhầm ---------- */
+function kindNote(q){
+ const k=q.kind||'';
+ if(k==='pronunciation')return 'Chỉ so sánh PHẦN GẠCH CHÂN trong từng từ (xem phiên âm ở phần giải thích sau khi nộp). Chọn chữ cái A/B/C/D.';
+ if(k==='stress')return 'Xác định âm tiết mang TRỌNG ÂM CHÍNH của từng từ, rồi chọn chữ cái A/B/C/D theo yêu cầu của đề.';
+ if(k==='error')return 'Chọn chữ cái A/B/C/D của phần SAI được gạch chân. KHÔNG nhập câu sửa; sau khi nộp sẽ có câu đúng đầy đủ và giải thích.';
+ if(k==='errorfix')return 'Bước 1: chọn chữ cái của phần SAI được gạch chân. Bước 2: gõ cách SỬA ĐÚNG cho phần đó (chỉ từ/cụm từ đã sửa, KHÔNG viết lại cả câu). Phải đúng cả hai bước mới được điểm.';
+ if(k==='cloze')return 'Chọn đáp án cho chỗ trống có số tương ứng trong đoạn văn.';
+ if(k==='sign')return 'Quan sát biển báo / thông báo (hình và phần nội dung chữ bên dưới) rồi chọn đáp án.';
+ if(k==='wordbox')return 'Chọn từ trong khung WORD BOX. Đọc kỹ yêu cầu của đề về dạng từ cần điền.';
+ return '';
+}
+function textHelp(q){
+ const bx=q.wordBoxId?' Dùng từ trong khung WORD BOX.':'';
+ if(q.type==='blanks')return `<div class="instruction">CÓ ${q.blanks.length} CHỖ TRỐNG – ĐIỀN TỪNG Ô THEO THỨ TỰ (1), (2)…${bx}</div><div class="helper">Mỗi ô chỉ nhập MỘT từ/cụm từ. KHÔNG dùng dấu phẩy để ngăn cách các đáp án; không nhập cả câu. Chữ hoa, khoảng trắng thừa, dấu câu và dạng viết tắt/đầy đủ (don’t = do not) không bị trừ điểm.</div>`;
+ const part=missingPart(q);
+ if(part)return `<div class="instruction">CHỈ ĐIỀN TỪ/CỤM TỪ CÒN THIẾU SAU “${esc(q.prefix)}”. KHÔNG cần lặp lại phần đã cho.</div><div class="helper">Hệ thống chấp nhận <b>phần còn thiếu</b> hoặc <b>nguyên câu hoàn chỉnh đúng</b>. Không cần thêm dấu chấm ở cuối câu. Đáp án và ví dụ cụ thể chỉ hiển thị sau khi nộp bài.</div>`;
+ if(q.kind==='word-fill')return `<div class="instruction">CHỈ ĐIỀN MỘT TỪ / CỤM TỪ VÀO CHỖ TRỐNG – KHÔNG viết lại cả câu.${bx}</div><div class="helper">Chữ hoa, khoảng trắng thừa, dấu câu và dạng viết tắt/đầy đủ không bị trừ điểm. Đáp án chỉ hiển thị sau khi nộp bài.</div>`;
+ if(q.kind==='sentence-building')return `<div class="instruction">DÙNG CÁC TỪ GỢI Ý ĐỂ VIẾT MỘT CÂU HOÀN CHỈNH.</div><div class="helper">Có thể thêm từ, chia động từ, đổi dạng từ cho đúng ngữ pháp. KHÔNG nhập các từ rời, KHÔNG ngăn cách bằng dấu phẩy. Dấu phẩy trong một câu hoàn chỉnh không ảnh hưởng điểm.</div>`;
+ return `<div class="instruction">VIẾT CẢ CÂU HOÀN CHỈNH (không điền từ rời).</div><div class="helper">Viết <b>một câu hoàn chỉnh duy nhất</b>; không liệt kê các đáp án cách nhau bởi dấu phẩy. Chỉ dùng dấu phẩy như dấu câu ngữ pháp trong chính câu trả lời. Dấu câu, viết hoa, khoảng trắng thừa và dạng viết tắt tương đương không ảnh hưởng điểm. Nếu đề có từ gợi ý trong ngoặc, phải dùng đúng từ đó.</div>`;
+}
+function acceptedDisplay(q){
+ if(q.type!=='text')return '';
+ const part=missingPart(q);
+ const others=(q.accepted||[]).filter(x=>x!==q.answer);
+ let h=part?`<p><b>Phần cần điền sau “${esc(q.prefix)}”:</b> ${esc(part)}</p><p class="small-note">Được chấm đúng khi nhập phần còn thiếu hoặc nguyên câu hoàn chỉnh tương ứng (kể cả phương án khác trong đáp án được chấp nhận).</p>`:`<p class="small-note">Nhập cả câu hoàn chỉnh; hệ thống không yêu cầu dấu câu cuối câu.</p>`;
+ if(others.length)h+=`<p class="small-note"><b>Các đáp án khác cũng được chấp nhận:</b> ${others.map(esc).join(' / ')}</p>`;
+ return h;
+}
+
+/* ---------- ô nhập đáp án dùng chung cho bài làm và Correction Check ---------- */
+function entryMarkup(q,store,val){
+ const name=`${store}-${esc(q.id)}`;
+ if(q.type==='mc'){return `<div class="mc-options entry" data-q="${esc(q.id)}">${q.options.map((x,i)=>`<label class="choice"><input type="radio" name="${name}" value="${'ABCD'[i]}" ${val==='ABCD'[i]?'checked':''}><span><b>${'ABCD'[i]}.</b> ${q.under&&store==='ans'?underline(x,q.under[i]):esc(x)}</span></label>`).join('')}</div>`}
+ if(q.type==='errorfix'){const [l,t]=splitAns(val);return `<div class="entry" data-q="${esc(q.id)}"><div class="mc-options">${'ABCD'.slice(0,q.options.length).split('').map((c,i)=>`<label class="choice"><input type="radio" name="${name}" value="${c}" ${l===c?'checked':''}><span><b>${c}.</b> ${esc(q.options[i])}</span></label>`).join('')}</div><div class="errfix-row"><b>Sửa lại thành:</b><input type="text" class="answer-input" placeholder="Từ/cụm từ đã sửa đúng" value="${esc(t)}"></div></div>`}
+ if(q.type==='blanks'){const parts=String(val||'').split(';');return `<div class="entry" data-q="${esc(q.id)}">${q.blanks.map((_,i)=>`<div class="blank-row"><b>(${i+1})</b><input type="text" class="answer-input" placeholder="Chỗ trống (${i+1})" value="${esc((parts[i]||'').trim())}"></div>`).join('')}</div>`}
+ return `${q.prefix?`<p><b>→ ${esc(q.prefix)}</b> _____________________</p>`:''}<div class="entry" data-q="${esc(q.id)}"><textarea class="answer-input" rows="2" placeholder="Nhập đúng theo hướng dẫn ngay phía trên">${esc(val||'')}</textarea></div>`;
+}
+function readEntry(box,q){
+ if(q.type==='mc'){const r=box.querySelector('input[type=radio]:checked');return r?r.value:''}
+ if(q.type==='errorfix'){const r=box.querySelector('input[type=radio]:checked');return (r?r.value:'')+'|'+box.querySelector('input[type=text]').value}
+ if(q.type==='blanks')return [...box.querySelectorAll('input[type=text]')].map(i=>i.value.trim()).join(' ; ');
+ return box.querySelector('textarea').value;
+}
+function bindEntries(root,store,after){
+ root.querySelectorAll('.entry').forEach(box=>{
+  const q=Q.find(z=>String(z.id)===box.dataset.q);
+  const h=()=>{store[q.id]=readEntry(box,q);after(q)};
+  box.querySelectorAll('input,textarea').forEach(el=>{el.oninput=h;el.onchange=h});
+ });
+}
+
+/* ---------- giải thích: đáp án, phát âm/trọng âm, cấu trúc, dịch tiếng Việt ---------- */
+function explainHtml(q){
+ let h='<div class="explain">';
+ if(q.phonetics&&q.phonetics.length){
+  const hasStress=q.phonetics.some(p=>p.stress);
+  h+=`<p><b>${q.kind==='stress'?'Phiên âm và trọng âm':'Phiên âm (phần gạch chân)'}:</b></p><table class="phon-table"><tr><th>Từ</th><th>Phiên âm</th>${hasStress?'<th>Trọng âm</th>':''}<th>Nghĩa</th></tr>${q.phonetics.map(p=>`<tr><td>${esc(p.word)}</td><td class="ipa">${esc(p.ipa||'')}</td>${hasStress?`<td>${esc(p.stress||'')}</td>`:''}<td>${esc(p.meaning||'')}</td></tr>`).join('')}</table>`;
+ }
+ if(q.rule)h+=`<p><b>Quy tắc:</b> ${esc(q.rule)}</p>`;
+ if(q.explanation)h+=`<p><b>Giải thích:</b> ${esc(q.explanation)}</p>`;
+ if(q.optionNotes){const ks=Object.keys(q.optionNotes);if(ks.length)h+=`<p><b>Vì sao các đáp án khác sai:</b>\n${ks.map(k=>k+'. '+esc(q.optionNotes[k])).join('\n')}</p>`}
+ if(q.structure)h+=`<p><b>Cấu trúc / ngữ pháp:</b> ${esc(q.structure)}</p>`;
+ if(q.translation)h+=`<p><b>Dịch tiếng Việt:</b> ${esc(q.translation)}</p>`;
+ return h+'</div>';
+}
+function answerText(q){
+ if(q.type==='mc')return (q.accepted.length>1?q.accepted.map(a=>a+'. '+(q.options['ABCD'.indexOf(a)]||a)).join(' / '):q.answer+'. '+(q.options['ABCD'.indexOf(q.answer)]||q.answer));
+ if(q.type==='errorfix')return `${q.answer}. ${q.options['ABCD'.indexOf(q.answer)]||''} → sửa thành: ${(q.fixAccepted||[]).join(' / ')}`;
+ if(q.type==='blanks')return q.blanks.map((b,i)=>`(${i+1}) ${b[0]}`).join('   ');
+ return q.answer;
+}
+function userText(q,val){
+ const v=String(val??'');if(!v.replace(/[|;\s]/g,''))return 'Bỏ trống';
+ if(q.type==='mc')return q.options['ABCD'.indexOf(v)]?v+'. '+q.options['ABCD'.indexOf(v)]:'Chưa chọn';
+ if(q.type==='errorfix'){const [l,t]=splitAns(v);return (l?l+'. '+(q.options['ABCD'.indexOf(l)]||''):'(chưa chọn chữ cái)')+' → sửa: '+(t||'(chưa nhập)')}
+ return v;
+}
+function contextHtml(q){
+ return (q.wordBoxId?wordBoxHtml(q.wordBoxId):'')+(q.passageId?`<details class="passage-d"><summary>Xem nguyên đoạn văn</summary><div class="passage">${passageHtml(q.passageId)}</div></details>`:'')+mediaHtml(q);
+}
+
+/* ---------- vẽ đề ---------- */
+function render(){
+ const root=$('questions'),nav=$('palette'),sections=$('sectionNav');root.innerHTML='';nav.innerHTML='';sections.innerHTML='';
+ let current='',lastPassage='',lastBox='';
+ Q.forEach((q,index)=>{
+  if(q.section!==current){
+   current=q.section;lastPassage='';lastBox='';
+   const h=document.createElement('div');h.className='section-title';h.id='s'+index;h.textContent=current;root.appendChild(h);
+   const sec=SECTIONS[current];if(sec&&sec.instruction){const d=document.createElement('div');d.className='section-instr';d.textContent=sec.instruction;root.appendChild(d)}
+   const b=document.createElement('button');b.textContent=current;b.onclick=()=>h.scrollIntoView({behavior:'smooth'});sections.appendChild(b);
+  }
+  const c=document.createElement('article');c.id='q'+index;c.className='question-card card';
+  let ctx='';
+  if(q.wordBoxId&&q.wordBoxId!==lastBox){ctx+=wordBoxHtml(q.wordBoxId);lastBox=q.wordBoxId}
+  if(q.passageId&&q.passageId!==lastPassage){ctx+=`<div class="passage">${passageHtml(q.passageId)}</div>`;lastPassage=q.passageId}
+  const note=kindNote(q);
+  const entry=(q.type==='mc')?`<div class="mc-options entry" data-q="${esc(q.id)}">${q.options.map((x,i)=>`<label class="choice"><input type="radio" name="ans-${esc(q.id)}" value="${'ABCD'[i]}" ${S.answers[q.id]==='ABCD'[i]?'checked':''}><span><b>${'ABCD'[i]}.</b> ${q.under?underline(x,q.under[i]):esc(x)}</span></label>`).join('')}</div>`:(q.type==='errorfix'?'':textHelp(q))+entryMarkup(q,'ans',S.answers[q.id]);
+  c.innerHTML=`<div class="qhead"><div class="qnum">Câu ${esc(q.label)}</div></div>${ctx}${mediaHtml(q)}<div class="qprompt">${highlight(q)}</div>${note?`<div class="instruction">${esc(note)}</div>`:''}${q.type==='mc'?entry:(q.type==='errorfix'?entryMarkup(q,'ans',S.answers[q.id]):entry)}`;
+  root.appendChild(c);
+  const btn=document.createElement('button');btn.type='button';btn.className='qnav'+(isAnswered(q)?' answered':'');btn.textContent=index+1;btn.title='Câu '+q.label;btn.onclick=()=>c.scrollIntoView({behavior:'smooth'});nav.appendChild(btn);
+ });
+ bindEntries(root,S.answers,()=>{save();update()});update();
+}
+function update(){
+ const n=Q.filter(isAnswered).length;
+ $('answeredStat').textContent=n+'/'+Q.length;$('progressText').textContent=`Đã trả lời ${n}/${Q.length} mục`;$('progressBar').style.width=(n/Q.length*100)+'%';
+ Array.from(document.querySelectorAll('.qnav')).forEach((b,i)=>b.classList.toggle('answered',isAnswered(Q[i])));
+}
+let tickId=null;
+function elapsed(){return S.submitted?S.used:Math.min(DURATION,Math.round((Date.now()-new Date(S.startedAt).getTime())/1000))}
+function tick(){if(!S.started||S.submitted)return;const t=Math.max(0,DURATION-elapsed());$('timer').textContent=formatTime(t);if(t===0)submit(true)}
+function start(){
+ if(!$('studentName').value.trim()||!$('studentClass').value.trim()){alert('Vui lòng nhập Họ tên và Lớp.');return}
+ Object.assign(S,{started:true,submitted:false,answers:{},review:{},fix:{},fixAttempts:0,fixStarted:false,completed:false,completedAt:null,startedAt:new Date().toISOString(),submittedAt:null,used:0,attemptId:QUIZ_ID+'-'+Date.now(),sent:{},studentName:$('studentName').value,studentClass:$('studentClass').value,studentCode:$('studentCode').value});
+ $('setup').hidden=true;$('guide').hidden=true;$('quizArea').hidden=false;$('quizArea').style.display='block';$('result').hidden=true;
+ render();clearInterval(tickId);tickId=setInterval(tick,1000);tick();save();window.scrollTo(0,0);
+}
+
+/* ---------- gửi Google Apps Script (cấu trúc payload giữ nguyên bản mẫu + trường bổ sung) ---------- */
+function bodyPayload(eventType){
+ const x=score();
+ return {eventType,event:eventType,quizId:QUIZ_ID,quizTitle:QUIZ_TITLE,attemptId:S.attemptId,studentCode:$('studentCode').value,studentName:$('studentName').value,studentClass:$('studentClass').value,score:x.score,correct:x.n,total:Q.length,wrongCount:wrong().length,wrongQuestions:wrong().map(q=>q.label).join(', '),status:status(),reportStatus:status(),submissionStatus:'ĐÃ NỘP BÀI',correctionStatus:status(),reviewReadCount:Object.values(S.review).filter(Boolean).length,correctionAttempt:S.fixAttempts,reviewCompleted:S.completed,durationSeconds:S.used,durationText:formatTime(S.used),submittedAt:S.submittedAt||'',completedAt:S.completedAt||'',clientTime:new Date().toISOString(),
+  grade:CFG.grade,mode:CFG.mode,passScore:PASS,passStatus:passStatus()};
+}
+async function send(event){
+ if(!WEB_APP_URL||!WEB_APP_URL.includes('/exec'))return;
+ $('sheetConnection').textContent='Đang gửi yêu cầu Google Sheets…';
+ try{await fetch(WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(bodyPayload(event)),cache:'no-store'});$('sheetConnection').textContent='Đã gửi yêu cầu (cần kiểm tra Sheet để xác nhận ghi thành công)'}
+ catch(e){$('sheetConnection').textContent='Không gửi được; kiểm tra mạng hoặc Google Apps Script.'}
+}
+
+/* ---------- kết quả + Correction Check ---------- */
+function resultCard(q,withCheck){
+ const val=S.answers[q.id],ok=correct(q,val);
+ return `<article class="review-item ${ok?'correct':'wrong'}"><h4>Câu ${esc(q.label)} – ${ok?'✅ Đúng':'❌ Cần sửa'}</h4>${q.wordBoxId?wordBoxHtml(q.wordBoxId):''}${mediaHtml(q)}${q.passageId?`<details class="passage-d"><summary>Xem nguyên đoạn văn</summary><div class="passage">${passageHtml(q.passageId)}</div></details>`:''}<p>${highlight(q)}</p>${q.type==='mc'&&q.under?`<p class="small-note">${q.options.map((o,i)=>'ABCD'[i]+'. '+underline(o,q.under[i])).join(' &nbsp; ')}</p>`:''}<p><b>Em trả lời:</b> ${esc(userText(q,val))}</p><p class="answer-row correct-text">Đáp án: ${esc(answerText(q))}</p>${acceptedDisplay(q)}${explainHtml(q)}${(!ok&&withCheck)?`<label class="review-confirm"><input type="checkbox" data-review="${esc(q.id)}" ${S.review[q.id]?'checked':''}> Em đã đọc và hiểu phần chữa này.</label>`:''}</article>`;
+}
+function modeLine(){
+ if(CFG.mode==='exam')return `Chế độ thi: điểm đạt từ ${PASS.toFixed(1)}; đáp án, giải thích và Correction Check mở ngay sau khi nộp, kể cả khi chưa đạt.`;
+ return `Chế độ luyện tập: đạt từ ${PASS.toFixed(1)} điểm mới mở đáp án, giải thích và Correction Check. Dưới ${PASS.toFixed(1)} điểm: làm lại không giới hạn số lần.`;
+}
+function showResult(){
+ const x=score(),w=wrong(),open=!LOCK||x.score>=PASS;
+ $('quizArea').hidden=true;$('result').hidden=false;$('statusStat').textContent=status();
+ let body;
+ if(!open)body=`<div class="alert fail">Chưa đạt ${PASS.toFixed(1)} điểm. Đáp án và giải thích đang được khóa; em có thể ôn tập và làm lại bài (không giới hạn số lần).</div>`;
+ else{
+  const right=Q.filter(q=>correct(q,S.answers[q.id]));
+  body=(w.length?`<h3>Đáp án và giải thích các câu sai</h3><p class="small-note">Đọc giải thích từng câu sai, tích xác nhận đã xem, sau đó hoàn thành Correction Check với 100% câu sửa đúng.</p><div class="review-list">${w.map(q=>resultCard(q,true)).join('')}</div>`:'<div class="alert pass">Em đã trả lời đúng tất cả câu hỏi.</div>')
+   +(CFG.mode==='exam'&&right.length?`<details class="ok-list" style="margin-top:14px"><summary>Xem đáp án và giải thích các câu đúng (${right.length} câu)</summary><div class="review-list">${right.map(q=>resultCard(q,false)).join('')}</div></details>`:'');
+ }
+ $('result').innerHTML=`<h2>KẾT QUẢ – ${esc(QUIZ_TITLE)}</h2><div class="result-top"><div class="score-ring" style="background:conic-gradient(#2457d6 ${x.score*10}%,#e6edf8 0)"><div class="score-inner"><strong>${x.score.toFixed(2)}</strong><span>/10 điểm</span></div></div><div><span class="status ${x.score>=PASS?'pass':'fail'}">${esc(status())}</span><p><b>Đúng:</b> ${x.n}/${Q.length} • <b>Thời gian làm bài:</b> ${formatTime(S.used)} • <b>Cần sửa:</b> ${w.length}</p><p class="small-note">${esc(modeLine())} Điểm được xác định tại thời điểm nộp bài, không thay đổi khi làm Correction Check.</p></div></div>${body}<section id="correctionMount"></section><div class="actions no-print"><button class="btn btn-secondary" id="printBtn">In / Xuất PDF</button><button class="btn btn-secondary" id="resendBtn">Gửi lại Google Sheets</button><button class="btn btn-primary" id="retryBtn">Làm lại bài</button></div>`;
+ $('result').querySelectorAll('[data-review]').forEach(e=>e.onchange=ev=>{S.review[ev.target.dataset.review]=ev.target.checked;save();renderCorrection()});
+ $('printBtn').onclick=()=>window.print();$('resendBtn').onclick=()=>send('SUBMIT_RESULT');$('retryBtn').onclick=()=>retry();
+ renderCorrection();window.scrollTo({top:0,behavior:'smooth'});
+}
+function syncStatus(){const s=status();$('statusStat').textContent=s;const b=$('result').querySelector('.result-top .status');if(b)b.textContent=s}
+function renderCorrection(){
+ const el=$('correctionMount');if(!el)return;syncStatus();const w=wrong();
+ if(LOCK&&score().score<PASS){el.innerHTML=`<div class="flag">Điểm dưới ${PASS.toFixed(1)}: đã nộp bài, chưa đạt. Em có thể ôn lại và làm lại không giới hạn.</div>`;return}
+ if(!w.length){S.completed=true;el.innerHTML='<div class="alert pass">Đúng tất cả câu. Không cần Correction Check.</div>';return}
+ if(S.completed){el.innerHTML='<div class="alert pass">✅ HOÀN THÀNH CORRECTION CHECK (100% câu sai đã được sửa đúng).</div>';return}
+ const pending=w.filter(q=>!S.review[q.id]);
+ if(pending.length){el.innerHTML=`<div class="flag"><b>Bước 1 – Đọc giải thích:</b> tích xác nhận sau khi xem câu sai. Còn ${pending.length} câu chưa xác nhận.</div>`;return}
+ el.innerHTML=`<h3>BƯỚC 2 – CORRECTION CHECK</h3><p>Trả lời lại chính những câu em làm sai, không giới hạn số lượt. Với đáp án viết, hệ thống không phân biệt chữ hoa, khoảng trắng thừa, dấu câu và dạng viết tắt/đầy đủ tương đương.</p><div class="correction-list">${w.map(q=>`<article class="correction-card"><h4>Câu ${esc(q.label)}</h4>${contextHtml(q)}<p>${highlight(q)}</p>${kindNote(q)?`<div class="instruction">${esc(kindNote(q))}</div>`:''}${q.type==='mc'||q.type==='errorfix'?'':textHelp(q)}${entryMarkup(q,'fix',S.fix[q.id])}</article>`).join('')}</div><div id="fixFeedback" class="small-note"></div><div class="actions"><button class="btn btn-primary" id="fixSubmit">Kiểm tra phần sửa lỗi</button></div>`;
+ bindEntries(el,S.fix,()=>{S.fixStarted=true;save();syncStatus()});
+ $('fixSubmit').onclick=()=>{
+  S.fixAttempts++;const bad=w.filter(q=>!correct(q,S.fix[q.id]));
+  if(!bad.length){S.completed=true;S.completedAt=new Date().toISOString();save();renderCorrection();send('REVIEW_COMPLETED')}
+  else{bad.forEach(q=>delete S.fix[q.id]);save();renderCorrection();$('fixFeedback')&&($('fixFeedback').innerHTML='<div class="flag">Lượt '+S.fixAttempts+': còn '+bad.length+' câu chưa đúng. '+bad.map(q=>'Câu '+esc(q.label)+': '+esc(q.explanation||'')).join(' • ')+'</div>');send('CORRECTION_PROGRESS')}
+ };
+}
+function submit(auto=false){if(S.submitted)return;S.used=elapsed();S.submitted=true;S.submittedAt=new Date().toISOString();clearInterval(tickId);save();showResult();send('SUBMIT_RESULT')}
+function retry(){
+ if(!confirm('Làm lại bài từ đầu? Các kết quả lần trước đã giữ riêng theo mã lượt làm.'))return;
+ Object.assign(S,{started:false,submitted:false,answers:{},review:{},fix:{},fixAttempts:0,fixStarted:false,completed:false,completedAt:null,startedAt:null,submittedAt:null,used:0});
+ save();$('setup').hidden=false;$('guide').hidden=false;$('quizArea').hidden=true;$('result').hidden=true;window.scrollTo(0,0);
+}
+
+/* ---------- khung trang: hero, hướng dẫn ---------- */
+function initShell(){
+ $('heroTitle').textContent=CFG.heroTitle;$('heroSub').textContent=CFG.heroSub;
+ const lock=CFG.mode==='exam'?'🔓 Thi xong: mở đáp án + giải thích + Correction Check ngay':`🔁 Correction Check khi đạt từ ${PASS.toFixed(1)} và còn câu sai`;
+ $('heroBadges').innerHTML=[`📝 ${Q.length} mục chấm`,`⏱ ${CFG.durationMin} phút`,`✅ Đạt từ ${PASS.toFixed(1)}`,lock,'♾ Làm lại không giới hạn'].map(t=>`<span class="badge">${esc(t)}</span>`).join('');
+ $('footerNote').textContent=`${CFG.footer} • ${CFG.classLabel} • Bài tự chấm với Correction Check`;
+ $('answeredStat').textContent='0/'+Q.length;
+ const pairs=[["shouldn't","should not"],["mustn't","must not"],["can't","cannot / can not"],["couldn't","could not"],["wouldn't","would not"],["won't","will not"],["shan't","shall not"],["needn't","need not"],["oughtn't to","ought not to"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["isn't","is not"],["aren't","are not"],["wasn't","was not"],["weren't","were not"],["haven't","have not"],["hasn't","has not"],["hadn't","had not"]];
+ const when=CFG.mode==='exam'?`Chế độ <b>thi</b>: nộp bài xong, đáp án, giải thích và Correction Check mở ngay (kể cả khi chưa đạt ${PASS.toFixed(1)}).`:`Chế độ <b>luyện tập</b>: đạt từ <b>${PASS.toFixed(1)}</b> điểm thì mở đáp án, giải thích và Correction Check cho các câu sai; dưới ${PASS.toFixed(1)} thì đáp án bị khóa, em ôn lại và làm lại.`;
+ $('guideBody').innerHTML=`<p>Khoanh trực tiếp A/B/C/D ở các câu trắc nghiệm. Với câu viết lại, nhập đáp án vào ô ngay dưới câu hỏi. <b>Không trừ điểm vì chữ hoa/thường, khoảng trắng thừa, dấu câu (. , ? !…) và dạng viết tắt tương đương (don’t = do not; can’t = cannot/can not).</b> Dấu nháy thẳng (') và nháy cong (’) đều được chấp nhận.</p><p>${when} <b>Không giới hạn số lần làm lại.</b></p><div class="flag"><b>Cách nhập đáp án – đọc kỹ ghi chú ngay dưới từng câu:</b><ul><li>Câu có gợi ý và chỗ trống (ví dụ “→ I wish ____”): chỉ nhập <b>phần còn thiếu</b>; nhập nguyên câu hoàn chỉnh đúng cũng được chấp nhận.</li><li>Câu có nhiều chỗ trống: mỗi chỗ trống có <b>một ô riêng</b> (1), (2)…; không dùng dấu phẩy để nối các đáp án.</li><li>Phần <b>Make up / Combine sentences</b>: nhập <b>một câu hoàn chỉnh</b>, không nhập các từ rời. Dấu phẩy trong câu hoàn chỉnh không ảnh hưởng điểm.</li><li>Câu tìm lỗi sai: đọc hướng dẫn tại câu để biết chỉ cần <b>chọn A/B/C/D</b> hay phải <b>chọn và gõ cách sửa</b>.</li><li>Bài có <b>WORD BOX</b> được đóng khung riêng phía trên câu hỏi; bài có biển báo hiển thị cả hình và nội dung chữ.</li></ul></div><details><summary><b>Bảng viết tắt – dạng đầy đủ được chấp nhận như nhau</b></summary><table class="contr"><tr><th>Viết tắt</th><th>Đầy đủ</th></tr>${pairs.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join('')}</table><p class="small-note">Hệ thống vẫn kiểm tra chính xác ngữ pháp, cấu trúc và ý nghĩa của câu. Chỉ khi đề yêu cầu cụ thể dùng dạng viết tắt hoặc đầy đủ thì đề mới ghi rõ.</p></details>`;
+ const id=(WEB_APP_URL.match(/\/s\/([^/]+)\/exec/)||[])[1]||'';
+ $('sheetConnection').textContent=`${CFG.classLabel} → Apps Script …${id.slice(-8)}/exec (chưa xác nhận phản hồi ghi Sheet)`;
+}
+$('startBtn').onclick=start;$('submitBtn').onclick=()=>submit(false);$('saveBtn').onclick=()=>{save();alert('Đã lưu tạm trên trình duyệt này.')};
+initShell();
+try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(x&&x.started){Object.assign(S,x);$('setup').hidden=true;$('guide').hidden=true;if(x.studentName){$('studentName').value=x.studentName;$('studentClass').value=x.studentClass||'';$('studentCode').value=x.studentCode||''}if(S.submitted)showResult();else{$('quizArea').hidden=false;$('quizArea').style.display='block';render();tickId=setInterval(tick,1000);tick()}}}catch(e){}
+window.__QZ={Q,S,CFG,PASS,LOCK,correct,score,wrong,status,passStatus,bodyPayload,variants,same,submit,start,render,showResult,renderCorrection};
+})();
+
+</script></body></html>
